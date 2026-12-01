@@ -1,0 +1,166 @@
+SMART DELIVERY ROUTE OPTIMIZATION SYSTEM
+========================================
+
+1. PROJECT DESCRIPTION
+---------------------
+
+This project uses Graph Theory and Greedy Algorithms to
+optimize delivery routes between different locations.
+
+The road network is represented as a weighted graph.
+Each location represents a node, and each road represents
+an edge with a distance value.
+
+The project uses:
+- Dijkstra's Shortest Path Algorithm
+- Greedy Nearest Neighbour Algorithm
+- Delivery Time Calculation
+
+
+2. GRAPH STRUCTURE
+------------------
+
+Nodes:
+Depot, A, B, C, D, E, F, G
+
+Weighted Edges:
+
+Depot - A : 3 km
+Depot - B : 5 km
+Depot - C : 8 km
+A - B     : 2 km
+A - D     : 4 km
+B - C     : 3 km
+B - D     : 6 km
+C - E     : 4 km
+C - F     : 5 km
+D - E     : 2 km
+D - F     : 7 km
+E - G     : 3 km
+F - G     : 2 km
+
+
+3. DIJKSTRA'S SHORTEST PATH ALGORITHM
+-------------------------------------
+
+Purpose:
+To find the shortest distance between two locations
+in a weighted graph.
+
+Working:
+1. Select a starting node.
+2. Calculate distances to neighbouring nodes.
+3. Update the shortest known distances.
+4. Continue until the destination is reached.
+5. Return the shortest path and total distance.
+
+Example:
+
+Starting Location: Depot
+Destination: G
+
+Shortest Path:
+Depot -> A -> D -> E -> G
+
+Total Distance:
+3 + 4 + 2 + 3 = 12 km
+
+
+4. GREEDY NEAREST NEIGHBOUR ALGORITHM
+-------------------------------------
+
+Purpose:
+To select the nearest unvisited delivery location
+at every step.
+
+Working:
+1. Start from Depot.
+2. Identify all unvisited delivery locations.
+3. Calculate the shortest distance to each location.
+4. Select the nearest location.
+5. Mark it as visited.
+6. Repeat until all selected locations are visited.
+
+Example:
+
+Selected Delivery Stops:
+A, B, D
+
+Starting Location:
+Depot
+
+Delivery Sequence:
+Depot -> A -> B -> D
+
+Distance Calculation:
+Depot to A = 3 km
+A to B = 2 km
+B to D = 6 km
+
+Total Optimized Distance:
+3 + 2 + 6 = 11 km
+
+
+5. DELIVERY TIME CALCULATION
+----------------------------
+
+Formula:
+
+Driving Time = (Total Distance / Average Speed) * 60
+
+Service Time = Number of Stops * Service Time per Stop
+
+Total Time = Driving Time + Service Time
+
+Example:
+
+Total Distance = 11 km
+Average Speed = 30 km/hour
+Number of Stops = 3
+Service Time per Stop = 5 minutes
+
+Driving Time:
+(11 / 30) * 60 = 22 minutes
+
+Total Service Time:
+3 * 5 = 15 minutes
+
+Estimated Total Time:
+22 + 15 = 37 minutes
+
+
+6. SAMPLE OUTPUT
+----------------
+
+SMART DELIVERY ROUTE OPTIMIZATION
+
+Delivery Sequence:
+Depot -> A -> B -> D
+
+Total Distance:
+11 km
+
+Driving Time:
+22 minutes
+
+Service Time:
+15 minutes
+
+Estimated Total Time:
+37 minutes
+
+
+7. CONCLUSION
+-------------
+
+Dijkstra's algorithm calculates shortest paths between
+locations, while the Greedy Nearest Neighbour algorithm
+selects the next nearest unvisited delivery stop.
+
+Together, these algorithms provide a practical
+demonstration of delivery route optimization using
+Python and Graph Theory.
+
+NOTE:
+The project uses sample road distances. It does not
+include live GPS tracking or real-time traffic data.
